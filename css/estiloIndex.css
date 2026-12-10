@@ -3,7 +3,6 @@
     src: url('../fuente/christmas_wish_monoline/ChristmasWish-monoline.otf') format('truetype');
 }
 
-
 header{
     position: relative;
     margin:0;
@@ -27,7 +26,12 @@ header h1 {
     font-family: 'MerryChristmas';
     color:rgb(63, 37, 17);
     text-shadow: 0 0 10px rgb(246, 170, 28);
+    transition: text-shadow 0.5s ;
     
+}
+
+header h1:hover {
+    text-shadow: 0 0 100px rgb(255, 217, 2);
 }
 
 .navegador{
@@ -65,16 +69,7 @@ body{
 }
 
 
-/* Estilos para las imagenes de la galeria */
 
-.galeria {
-    margin: 0 auto;
-    text-align: center;
-}
-
-.galeria img:hover {
-    transform: scale(1.1);
-}
 
 
 /* Estilo de los div de la carta */
@@ -83,7 +78,10 @@ body{
     text-align: center;
     padding: 10px;
     margin: 0 auto;
+    min-width: 80vh;
+    min-height: 50vh;
 }
+
 li{
     margin-bottom: 10px;
 }
@@ -93,23 +91,33 @@ li{
     text-align: left;
     font-size: 30px;
     display: inline-block;
-    width: 20%;
-    height: 350px;
+    min-width: 20%;
+    min-height: 350px;
     margin: 0 8px;
     padding:10px;
     vertical-align: top;
     border-radius: 10px;
-    
-}
-.carta:hover{
-    transform: scale(1.5);
-
+    transition: transform 1s, box-shadow 1s;  
 }
 
+/* h2 de la carta centrado */
 .carta h2{
     text-align: center;
 }
 
+/* Hover para ampliar la carta y añadir un blur al pasar el raton */
+.carta:hover{
+    transform: scale(1.5);
+    box-shadow: 0 0 50px rgb(209, 171, 47);
+}
+
+
+/* Tabla Maridaje------------------------------------------------- */
+#h2maridaje{
+    color: white;
+    font-size:40px;
+    margin-bottom: 10px;
+}
 .tablaMaridaje{
     margin: 0 auto;
     padding: 10px;
@@ -121,8 +129,12 @@ li{
     padding: 10px;
 }
 
+.tablaMaridaje tr:hover{
+    text-decoration: underline;
+    text-shadow: 0 2px rgba(247, 238, 230, 0.815);
+}
 
-/* estilo para el formulario */
+/* Formulario------------------------------------------------------- */
 
 .formulario {
     display: block;
@@ -136,24 +148,7 @@ li{
     border-radius: 20px;
 }
 
-/* Cuadro del mensaje para cuando se realiza la reserva */
-#mensajeReserva {
-    display: none;
-    position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    margin: auto;
-    width: 50vh;
-    height: 50vh;
-    z-index: 2;
-    background-image: url(../imagenes/reservaRealizada.jpeg);
-    background-size: cover;
-    background-position: center;
-    border: 10px solid rgba(241, 170, 29, 0.8);
-    border-radius: 20px;
-}
+
 
 .formulario h2{
     text-align: center;
@@ -176,12 +171,42 @@ li{
     border:none;
     border-bottom: 2px solid black;
     background-color: transparent;
-    vertical-align: middle;  
+    vertical-align: middle;
+    transition: background-color 1s;
 }
-.formulario input:focus{
+.formulario input:focus, textarea:focus, select:focus {
     outline: none;
     background-color: rgb(255, 217, 2);
 }
+
+/* Cuadro del mensaje para cuando se realiza la reserva */
+#mensajeReserva {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    margin: auto;
+    width: 50vh;
+    height: 50vh;
+    z-index: 2;
+    background-image: url(../imagenes/reservaRealizada.jpeg);
+    background-size: cover;
+    background-position: center;
+    border: 10px solid rgba(241, 170, 29, 0.8);
+    border-radius: 20px;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+    pointer-events: none;
+}
+
+/* cuando salga el mensaje/imagen de reserva realizada se ahora conun transition */
+#mensajeReserva.show {
+    opacity: 1;
+}
+
+
+/* Botones--------------------------------------- */
 
 .contenedorBotones {
     text-align: center;
@@ -197,10 +222,39 @@ li{
     font-size: 18px;
     font-weight: bold;
     border: none;
+    /* borde redondeado */
     border-radius: 5px;
     box-shadow: 0 2px 4px rgba(244, 103, 37, 0.2) inset;
+    /* transición para el efecto de hover background del fondo progresivo */
+    transition: background-color 0.5s;
 }
 .botones:hover{
     background-color: rgb(255, 217, 2);
     color: black;
+}
+
+
+/* Galeria---------------------------------------- */
+
+.galeria {
+    /* centrados automaticamente */
+    margin: 0 auto;
+    text-align: center;
+
+}
+
+/* Estilos para las imagenes de la galeria */
+.galeria img {
+    width: 500px;
+    height: 400px;
+    margin: 20px;
+    /* transición para el efecto de hover para la escala,borde y sombra */
+    transition: transform 0.5s, border 0.5s, box-shadow 0.5s;
+}
+
+/* Estilos para cuando se pasa el ratón por encima de las imágenes, cambia escala, añade borde y sombra */
+.galeria img:hover {
+    transform: scale(1.1);
+    border: 1px solid rgb(255, 217, 2);
+    box-shadow: 0 0 20px rgb(255, 217, 2);
 }
