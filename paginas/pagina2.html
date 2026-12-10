@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../css/estiloIndex.css">
+</head>
+
+
+<body>
+    <header>
+        <a href="../index.html">
+            <img  src="../imagenes/logo.svg" alt="Logotipo del Restaurante Recuperado" class="logo">
+        </a>
+        <h1>Reservas</h1>
+        <nav class="navegador">
+            <a href="../index.html">Inicio</a>
+            <a href="pagina1.html">Carta</a>
+            <a href="pagina2.html">Reservas</a>
+            <a href="pagina3.html">Galeria</a>
+        </nav>  
+    </header>
+
+    <!-- div con formulario para la reserva -->
+     <div class="formulario">
+        <h2>Formulario de Reserva</h2>
+        <form action="#" method="post">
+            <label for="nombre">Nombre:</label>
+            <input type="text" id="nombre" name="nombre" required>
+
+            <label for="DNI">DNI socio:</label>
+            <input type="text" id="DNI" name="DNI" pattern="[0-9]{8}[A-Za-z]{1}" placeholder="Opcional">        
+
+            <label for="email">Correo electrónico:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="telefono">Teléfono:</label>
+            <input type="tel" id="telefono" name="telefono" required>
+
+            <label for="fecha">Fecha de la reserva:</label>
+            <input type="date" id="fecha" name="fecha" required>
+
+            <label for="hora">Hora de la reserva:</label>
+            <input type="time" id="hora" name="hora" required>
+
+            <label for="personas">Número de personas:</label>
+            <select name="personas" id="personas">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+            </select>
+
+            <label for="comentarios">En caso de alergias o necesidades especiales:</label>
+            <textarea name="comentarios" id="comentarios" placeholder="Alergias/Comentarios"></textarea>
+
+            <div class="contenedorBotones">
+                <button class="botones" type="reset">Cancelar</button>
+                <button class="botones" type="submit" >Reservar</button>
+            </div>
+        </form>
+        
+    </div>
+    <p id="mensajeReserva"></p>
+    
+    <script src="../js/app.js"></script>
+</body>
+</html>

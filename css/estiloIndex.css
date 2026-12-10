@@ -1,0 +1,205 @@
+@font-face {
+    font-family: 'MerryChristmas';
+    src: url('../fuente/christmas_wish_monoline/ChristmasWish-monoline.otf') format('truetype');
+}
+
+
+header{
+    position: relative;
+    margin:0;
+    margin-top: 0;
+    background-color: rgba(206, 144, 94, 0.547);
+    height: auto;
+}
+.logo { 
+    position: absolute;
+    left: 150px; 
+    top: 30px; 
+    width: 150px;
+}
+header h1 {
+    margin-top: 0px;
+    padding-top:25px;
+    padding-bottom: 25px;
+    text-align: center;
+    font-size: 150px;
+    font-family: 'MerryChristmas';
+    color:rgb(63, 37, 17);
+    text-shadow: 0 0 10px rgb(246, 170, 28);
+    
+}
+
+.navegador{
+    position:absolute;
+    right: 30px;
+    bottom: 5px;
+    text-align: right;
+    padding-right: 20px;
+    margin-top: 0;
+}
+
+.navegador a {
+    color: black;
+    text-decoration: none;
+    font-size: 30px;
+    margin-left: 50px;
+    margin-top: 0;
+}
+
+.navegador a:hover {
+    font-size: 35px;
+    text-shadow: 0 0 20px rgb(255, 217, 2);
+}
+
+body{
+    margin:0;
+    margin-top: 0;
+    padding:0;
+    background-color: #f2f2f2;
+    min-height: 100vh;
+    background-image: url(../imagenes/fondoRestauranteChimea.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+
+
+/* Estilos para las imagenes de la galeria */
+
+.galeria {
+    margin: 0 auto;
+    text-align: center;
+}
+
+.galeria img:hover {
+    transform: scale(1.1);
+}
+
+
+/* Estilo de los div de la carta */
+.contenedorCarta {
+    background-color: rgba(241, 170, 29, 0.8);
+    text-align: center;
+    padding: 10px;
+    margin: 0 auto;
+}
+li{
+    margin-bottom: 10px;
+}
+
+.carta{
+    background-color: rgb(248, 250, 243);
+    text-align: left;
+    font-size: 30px;
+    display: inline-block;
+    width: 20%;
+    height: 350px;
+    margin: 0 8px;
+    padding:10px;
+    vertical-align: top;
+    border-radius: 10px;
+    
+}
+.carta:hover{
+    transform: scale(1.5);
+
+}
+
+.carta h2{
+    text-align: center;
+}
+
+.tablaMaridaje{
+    margin: 0 auto;
+    padding: 10px;
+    font-size: 20px;
+}
+
+.tablaMaridaje tr,th,td{
+    border-bottom: 1px solid black;
+    padding: 10px;
+}
+
+
+/* estilo para el formulario */
+
+.formulario {
+    display: block;
+    position: relative;
+    width: 50vh;
+    height: 50vh;
+    font-size: 30px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: rgba(241, 170, 29, 0.8);
+    border-radius: 20px;
+}
+
+/* Cuadro del mensaje para cuando se realiza la reserva */
+#mensajeReserva {
+    display: none;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    margin: auto;
+    width: 50vh;
+    height: 50vh;
+    z-index: 2;
+    background-image: url(../imagenes/reservaRealizada.jpeg);
+    background-size: cover;
+    background-position: center;
+    border: 10px solid rgba(241, 170, 29, 0.8);
+    border-radius: 20px;
+}
+
+.formulario h2{
+    text-align: center;
+    font-size: 50px;
+}
+.formulario label {
+    display: inline-block;
+    width: 45%;
+    margin-top: 10px;
+    margin-bottom: 5px;
+    vertical-align: middle;
+}
+
+.formulario input,
+.formulario select, 
+.formulario textarea {
+    display: inline-block;
+    width: 50%;
+    height: 30px;
+    border:none;
+    border-bottom: 2px solid black;
+    background-color: transparent;
+    vertical-align: middle;  
+}
+.formulario input:focus{
+    outline: none;
+    background-color: rgb(255, 217, 2);
+}
+
+.contenedorBotones {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.botones {
+    display: inline-block;
+    width: 49%;
+    text-align: center;
+    padding: 20px ;
+    margin: 0 ;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(244, 103, 37, 0.2) inset;
+}
+.botones:hover{
+    background-color: rgb(255, 217, 2);
+    color: black;
+}
