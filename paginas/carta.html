@@ -3,17 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Restaurante Recuperado</title>
+    <title>Carta - Restaurante Recuperado</title>
+    <!-- Enlace al CSS común de todas las páginas (con ../ porque esta página está dentro de /paginas) -->
     <link rel="stylesheet" href="../css/estilos.css">
 </head>
 
 
 <body>
+    <!-- Cabecera: logotipo, título de la página y menú de navegación -->
     <header>
+        <!-- El logotipo es un enlace que lleva a la página de inicio -->
         <a href="../index.html">
             <img  src="../imagenes/logo.svg" alt="Logotipo del Restaurante Recuperado" class="logo">
         </a>
+        <!-- Título con la tipografía de la carpeta fuente -->
         <h1 class="tituloEspecial">Nuestra carta</h1>
+        <!-- Menú con los enlaces a las demás páginas -->
         <nav class="navegador">
             <a href="../index.html">Inicio</a>
             <a href="carta.html">Carta</a>
@@ -22,7 +27,9 @@
         </nav>  
     </header>
 
-    <div class="contenedorCarta">
+    <!-- Contenedor para las cartas de  las cuatro categorías y la tabla de maridajes -->
+    <div class="contenedorCarta"> 
+        <!-- Tarjeta de entrantes. Cada categoría es un div de clase carta, con titulo para saber a la catergoria que pertenece  y una lista desordenada -->
         <div class="carta">
             <h2>Entrantes</h2>
             <ul>
@@ -33,6 +40,7 @@
             </ul>
         </div>
 
+        <!-- Tarjeta de platos principales -->
         <div class="carta">
             <h2>Principales</h2>
             <ul>
@@ -43,6 +51,7 @@
             </ul>
         </div>
 
+        <!-- Tarjeta de postres -->
         <div class="carta">
             <h2>Postres</h2>
             <ul>
@@ -53,6 +62,7 @@
             </ul>
         </div>
 
+        <!-- Tarjeta de bebidas -->
         <div class="carta">
             <h2>Bebidas</h2>
             <ul>
@@ -63,9 +73,10 @@
             </ul>
         </div>
 
-        <!-- Tabla para posibles maridajes -->
+        <!-- Tabla con las sugerencias de maridaje para cada plato principal -->
         <h2 id="h2maridaje">Maridajes sugeridos</h2>
         <table class="tablaMaridaje">
+            <!-- Cabecera de la tabla con los títulos de las columnas -->
             <thead>
                 <tr>
                     <th>Plato</th>
@@ -74,6 +85,7 @@
                 </tr>
             </thead>
             
+            <!-- Cuerpo de la tabla, una fila por cada plato -->
             <tbody>
                 <tr>
                     <td>Paella de mariscos</td>
@@ -103,6 +115,7 @@
 
 
     </div>
+    <!-- Pie de página pegado al borde inferior -->
     <footer>© 2026 Restaurante Recuperado. Todos los derechos reservados para aprobar.</footer>
 
 </body>

@@ -76,6 +76,12 @@ body{
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
+     /* el footer se colocará respecto al body */
+    position: relative;
+    /* hueco abajo para que el footer no tape el contenido  */
+    padding-bottom: 80px; 
+    /* el padding entra dentro de los 100vh */
+    box-sizing: border-box;
 }
 /* ---------------------MAIN-------------------------------- */
 /* Seccion de mensaje de bienvenida */
@@ -88,17 +94,19 @@ body{
     border-radius: 20px;
     padding: 10px;
     margin-bottom: 10px;
+    box-sizing: border-box;
 }
 
 /* Seccion de las instalaciones */
 .instalaciones{
-    background-color: rgba(237, 185, 81, 0.648);
+    background-color: rgba(241, 170, 29, 0.8);
     font-size: 20px;
     width: 90vh;
     margin: 0 auto;
     text-align: center;
     border-radius: 20px;
     padding: 10px;
+    box-sizing: border-box;
 }
 
 /* cada tarjeta se coloca en línea, con un ancho en porcentaje */
@@ -106,7 +114,7 @@ body{
     background-color: rgba(240, 248, 255, 0.789);
     display: inline-block;
     width: 30%;
-    margin: 10px 10px;
+    margin: 10px 10px ;
     border-radius: 20px;
     /* alinea las tarjetas por arriba aunque el texto tenga distinta altura */
     /* vertical-align: top;*/
@@ -128,13 +136,16 @@ body{
 
 /* La seccion con la informacion de horario */
 .informacion{
-    margin: 10px auto;
-    font-size: 20px;
+    margin: 30px auto;
+    font-size: 0;
     width: 90vh;
     border-radius: 20px;
     text-align: center;
     box-sizing: border-box;
     
+}
+.informacion h2 {
+    text-align: center;
 }
 .seccionInf {
     background-color: rgba(241, 170, 29, 0.8);
@@ -142,15 +153,18 @@ body{
     /* con border-box el padding entra dentro del 45% */
     box-sizing: border-box;
     width: 48%;
-    /* espacio a los lados: 45% + 45% + 2% + 2% + 2% + 2% = 98% */
-    margin: 0 1% 0 0;
-    height: 240px;
-    padding: 10px;
+    height: 280px;
+    padding: 10px 30px;
+    font-size: 20px;
     /* alinea las dos secciones por arriba */
     vertical-align: top;
     /* altura según el contenido; con height: 200px el texto se sale */    
     text-align: left;
     border-radius: 20px;
+}
+
+.izquierda {
+    margin-right: 4%;
 }
 
 
@@ -159,9 +173,13 @@ footer {
     color: black;
     font-style: oblique;
     text-align: center;
-    padding: 20px 0;
-    margin-top: 20px;
+    padding: 20px;
+    /* con absolute para que quede pegado al borde inferior del body */
+    position: absolute;
+    bottom: 0;
+    width: 100%;
 }
+
 
 
 
@@ -184,7 +202,7 @@ li{
     text-align: left;
     font-size: 30px;
     display: inline-block;
-    min-width: 20%;
+    width: 350px;
     min-height: 350px;
     margin: 0 8px;
     padding:10px;
@@ -289,11 +307,11 @@ li{
     border: 10px solid rgba(241, 170, 29, 0.8);
     border-radius: 20px;
     opacity: 0;
-    transition: opacity 1s ease-in-out;
+    transition: opacity 1s ;
     pointer-events: none;
 }
 
-/* cuando salga el mensaje/imagen de reserva realizada se ahora conun transition */
+/* cuando salga el mensaje/imagen de reserva realizada se ahora con un transition */
 #mensajeReserva.show {
     opacity: 1;
 }
@@ -368,6 +386,7 @@ li{
     margin: 30px;
     /* borde transparente siempre presente para que el hover no cambie el tamaño */
     border: 1px solid transparent;
+    border-radius: 20px;
     /* el borde se incluye dentro del tamaño */
     box-sizing: border-box;
     /* transición para el efecto de hover para la escala,borde y sombra */
@@ -379,7 +398,4 @@ li{
     transform: scale(1.1);
     border: 1px solid rgb(255, 217, 2);
     box-shadow: 0 0 20px rgb(255, 217, 2);
-    /* la imagen ampliada se dibuja por encima de las de al lado */
-    position: relative;
-    z-index: 1;
 }

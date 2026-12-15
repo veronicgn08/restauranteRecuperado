@@ -4,17 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Restaurante Recuperado</title>
+    <!-- Enlace al archivo CSS con todos los estilos de la web y sus diferentes páginas -->
     <link rel="stylesheet" href="css/estilos.css">
 </head>
 
 
 <body>
+    <!-- Cabecera: logotipo, título y menú de navegación -->
     <header>
+        <!-- El logotipo es un enlace que nos lleva a la página de inicio -->
         <a href="index.html">
             <img  src="imagenes/logo.svg" alt="Logotipo del Restaurante Recuperado" class="logo">
         </a>
-        
+        <!-- Título con la tipografia de la carpeta fuente -->
         <h1 class="tituloEspecial">Restaurante Recuperado</h1>
+        <!-- Menú con los enlaces a las demás paginas -->
         <nav class="navegador">
             <a href="index.html">Inicio</a>
             <a href="paginas/carta.html">Carta</a>
@@ -22,25 +26,31 @@
             <a href="paginas/galeria.html">Galeria</a>
         </nav>  
     </header>
+    <!-- Contenido principal de la pagina de inicio -->
     <main>
+        <!-- Primer bloque con el mensaje de bienvenida -->
         <section class="bienvenida">
             <h2>Bienvenido a Recuperado</h2>
             <p>Un rincón junto a la chimenea donde la cocina casera se disfruta sin prisas.</p>
+
+            <!-- Párrafo oculto con el atributo hidden que despues de pulsar el boton leer más mediante el JavaScript se mostrara -->
+            <p id="textoExtra" hidden>Trabajamos con producto de temporada y recetas de siempre, en un ambiente cálido para comidas en familia o cenas con amigos.</p>
             <button id="botonLeerMas" class="botonesBienvenida">Leer más</button>
+            <!-- Enlace con stylo de boton para redirigir a la página de reservas -->
             <a href="paginas/reservas.html" class="botonesBienvenida">Reservar mesa</a>
-
         </section>
-
+        <!-- Segundo bloque con las 3 fotografias de las instalaciones -->
         <section class="instalaciones">
             <h2>Instalaciones</h2>
             <div class="nuestrasInstalaciones">
+                <!-- Cada article es una tarjeta con imagen y título -->
                 <article class="imagenInstalacion">
                     <img src="imagenes/barra.jpeg" alt="Nuestra barra">
                     <h3>Nuestra barra</h3>
                 </article>
                 <article class="imagenInstalacion">
-                    <img src="imagenes/salonEspera.jpeg" alt="Rincon acojedor">
-                    <h3>El rincon acojedor</h3>
+                    <img src="imagenes/salonEspera.jpeg" alt="Rincón acogedor">
+                    <h3>El rincón acogedor</h3>
                 </article>
                 <article class="imagenInstalacion">
                     <img src="imagenes/comedor.jpeg" alt="Comedor">
@@ -48,9 +58,9 @@
                 </article>
             </div>
         </section>
-
+        <!-- Tercer bloque para el horario y contacto -->
         <div class="informacion">
-            <section class="seccionInf">
+            <section class="seccionInf izquierda">
                 <h2>Horario</h2>
                 <dl>
                     <dt>Martes a viernes</dt>
@@ -65,11 +75,14 @@
                 <h2>Contacto</h2>
                 <p>Calle de la Chimenea, 12</p>
                 <p>Tel. 942 00 00 00</p>
-                <p>info@restauranterecuperado.es</p>
+                <p>veronicagarcia@restauranterecuperado.es</p>
             </section>
         </div>
     </main>
+    <!-- Pie de pagina pegado al borde inferior -->
     <footer>© 2026 Restaurante Recuperado. Todos los derechos reservados para aprobar.</footer>
+    <!-- script para que se puedan ejecutar los botones -->
+    <script src="js/app.js"></script>
     
 </body>
 </html>
