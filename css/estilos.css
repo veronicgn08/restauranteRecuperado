@@ -27,7 +27,7 @@ header{
     padding-top:25px;
     padding-bottom: 25px;
     text-align: center;
-    font-size: 150px;
+    font-size: 120px;
     font-family: 'MerryChristmas';
     color:rgb(63, 37, 17);
     text-shadow: 0 0 10px rgb(246, 170, 28);
@@ -109,10 +109,10 @@ body{
     margin: 10px 10px;
     border-radius: 20px;
     /* alinea las tarjetas por arriba aunque el texto tenga distinta altura */
-    /* vertical-align: top; */
-    
+    /* vertical-align: top;*/
+    transition: transform 1s;
 }
-
+    
 .imagenInstalacion:hover{
     transform: scale(1.1);
 }
@@ -154,13 +154,13 @@ body{
 }
 
 
-footer{
-    background-color: rgba(170, 132, 88, 0.544);
+footer {
+    background-color: rgba(170, 132, 88, 0.8);
     color: black;
     font-style: oblique;
-    text-align: center;   
+    text-align: center;
     padding: 20px 0;
-
+    margin-top: 20px;
 }
 
 
