@@ -5,6 +5,8 @@
 
 header{
     position: relative;
+    min-width: 1050px;
+    min-height: 180px;
     margin:0;
     margin-top: 0;
     background-color: rgba(206, 144, 94, 0.547);
@@ -72,6 +74,7 @@ body{
     padding:0;
     background-color: #f2f2f2;
     min-height: 100vh;
+    min-width: 1050px;
     background-image: url(../imagenes/fondoRestauranteChimea.png);
     background-repeat: no-repeat;
     background-size: cover;
@@ -88,7 +91,7 @@ body{
 .bienvenida{
     background-color: rgba(241, 170, 29, 0.8);
     font-size: 20px;
-    width: 90vh;
+    width: 900px;
     margin: 0 auto;
     text-align: center;
     border-radius: 20px;
@@ -101,7 +104,7 @@ body{
 .instalaciones{
     background-color: rgba(241, 170, 29, 0.8);
     font-size: 20px;
-    width: 90vh;
+    width: 900px;
     margin: 0 auto;
     text-align: center;
     border-radius: 20px;
@@ -138,7 +141,7 @@ body{
 .informacion{
     margin: 30px auto;
     font-size: 0;
-    width: 90vh;
+    width: 900px;
     border-radius: 20px;
     text-align: center;
     box-sizing: border-box;
@@ -250,13 +253,15 @@ li{
 .formulario {
     display: block;
     position: relative;
-    width: 50vh;
-    height: 50vh;
-    font-size: 30px;
-    margin: 0 auto;
+    width: 700px;       /* o 45vw si quieres que escale con el ancho */
+    min-width: 560px;   /* evita que se aplaste y fuerza scroll si hace falta */
+    height: auto;       /* quita el tope fijo de 50vh para que no corte abajo */
+    font-size: 20px;    /* un tamaño más cómodo para textos largos del formulario */
+    margin: 20px auto;
     padding: 20px;
     background-color: rgba(241, 170, 29, 0.8);
     border-radius: 20px;
+    box-sizing: border-box;
 }
 
 
@@ -307,7 +312,7 @@ li{
     border: 10px solid rgba(241, 170, 29, 0.8);
     border-radius: 20px;
     opacity: 0;
-    transition: opacity 1s ;
+    transition: opacity 9s ;
     pointer-events: none;
 }
 
@@ -398,4 +403,23 @@ li{
     transform: scale(1.1);
     border: 1px solid rgb(255, 217, 2);
     box-shadow: 0 0 20px rgb(255, 217, 2);
+}
+
+
+
+#noel{
+    position: absolute;
+    bottom: 40px;
+    right: 0;
+    width: 400px;
+}
+.moverNoel{
+    animation-name: myAnimationNoel;
+    animation-duration: 10s;
+    z-index: 2;
+}       
+
+@keyframes myAnimationNoel {
+50%  { right:40%}
+100%  { right: 100%}
 }

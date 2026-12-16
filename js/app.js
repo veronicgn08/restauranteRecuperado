@@ -22,6 +22,7 @@ if (botonLeerMas != null) {
 let formularioReserva = document.querySelector(".formulario form");
 let mensaje = document.querySelector("#mensajeReserva");
 let formulario = document.querySelector(".formulario");
+let noel = document.querySelector("#noel");
 
 // Si el formulario existe en esta página, se activa
 if (formularioReserva != null) {
@@ -31,6 +32,8 @@ if (formularioReserva != null) {
         formulario.style.display = "none";
         // muestra la imagen con transición (la clase show pone opacity: 1)
         mensaje.classList.add("show");
+        // Añade la clase mover noel a la imagen de noel
+        noel.classList.add("moverNoel");
         // evita que la página se recargue y que se envíe al servidor
         return false;
     };

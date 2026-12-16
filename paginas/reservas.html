@@ -51,9 +51,30 @@
             <!-- Campos de fecha y hora de la reserva -->
             <label for="fecha">Fecha de la reserva:</label>
             <input type="date" id="fecha" name="fecha" required>
-
+            <!-- Horario para reservar que corresponde con los horarios del restaurante -->
             <label for="hora">Hora de la reserva:</label>
-            <input type="time" id="hora" name="hora" required>
+            <select name="hora" id="hora" required>
+                <option value="" disabled selected>Elige una hora</option>
+                <optgroup label="Mediodía 13:00 - 16:00">
+                    <option value="13:00">13:00</option>
+                    <option value="13:30">13:30</option>
+                    <option value="14:00">14:00</option>
+                    <option value="14:30">14:30</option>
+                    <option value="15:00">15:00</option>
+                    <option value="15:30">15:30</option>
+                    <option value="16:00">16:00</option>
+                </optgroup>
+                <optgroup label="Noche desde las 20:00">
+                    <option value="20:00">20:00</option>
+                    <option value="20:30">20:30</option>
+                    <option value="21:00">21:00</option>
+                    <option value="21:30">21:30</option>
+                    <option value="22:00">22:00</option>
+                    <option value="22:30">22:30</option>
+                    <option value="23:00">23:00</option>
+                    <option value="23:30">23:30</option>
+                </optgroup>
+            </select>
 
             <!-- Desplegable para elegir el número de personas con un maximo de 10-->
             <label for="personas">Número de personas:</label>
@@ -85,6 +106,7 @@
     <!-- Imagen de reserva realizada: está oculta y JavaScript la muestra al enviar el formulario -->
     <p id="mensajeReserva"></p>
     <!-- Pie de página pegado al borde inferior -->
+     <img id="noel" src="../imagenes/papanoel.png" alt="papaNoel">
     <footer>© 2026 Restaurante Recuperado. Todos los derechos reservados para aprobar.</footer>
 
     <!-- Script que muestra el mensaje de reserva realizada -->
