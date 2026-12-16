@@ -38,3 +38,16 @@ if (formularioReserva != null) {
         return false;
     };
 }
+
+
+// validacion para el dia let inputFecha = document.querySelector("#fecha");
+let inputFecha = document.querySelector("#fecha");
+if (inputFecha) {
+    inputFecha.onchange = function () {
+        let dia = new Date(this.value + "T00:00:00").getDay();
+        if (dia === 1) {
+            alert("Los lunes el restaurante está cerrado.");
+            this.value = "";
+        }
+    };
+}
