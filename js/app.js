@@ -31,7 +31,7 @@ if (formularioReserva != null) {
         // oculta el formulario
         formulario.style.display = "none";
         // muestra la imagen con transición (la clase show pone opacity: 1)
-        mensaje.classList.add("show");
+        mensaje.classList.add("mostrar");
         // Añade la clase mover noel a la imagen de noel
         noel.classList.add("moverNoel");
         // evita que la página se recargue y que se envíe al servidor

@@ -1,8 +1,52 @@
-@font-face {
+/* ==========================================================
+   1. FUENTE
+   ========================================================== */
+   /* Carga la tipografía especial desde la carpeta fuente */
+   @font-face {
     font-family: 'MerryChristmas';
     src: url('../fuente/christmas_wish_monoline/ChristmasWish-monoline.otf') format('truetype');
 }
+/* ==========================================================
+   2. ESTILOS GENERALES
+   ========================================================== */
+   /* Estilo del body que contiene la imagen de fondo */
+body{
+    margin:0;
+    margin-top: 0;
+    padding:0;
+    background-color: #f2f2f2;
+    min-height: 100vh;
+    min-width: 1050px;
+    /* La imagen cubre toda la pantalla, centrada y sin repetirse */
+    background-image: url(../imagenes/fondoRestauranteChimea.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+     /* el footer se colocará respecto al body */
+    position: relative;
+    /* hueco abajo para que el footer no tape el contenido  */
+    padding-bottom: 80px; 
+    /* el padding entra dentro de los 100vh */
+    box-sizing: border-box;
+}
+footer {
+    background-color: rgba(170, 132, 88, 0.8);
+    color: black;
+    font-style: oblique;
+    text-align: center;
+    padding: 20px;
+    /* con absolute para que quede pegado al borde inferior del body */
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+}
+li{
+    margin-bottom: 10px;
+}
 
+/* ==========================================================
+   3. CABECERA (común a todas las páginas)
+   ========================================================== */
 header{
     position: relative;
     min-width: 1050px;
@@ -12,6 +56,7 @@ header{
     background-color: rgba(206, 144, 94, 0.547);
     height: auto;
 }
+/* Logotipo colocado a la izquierda de la cabecera */
 .logo { 
     position: absolute;
     left: 150px; 
@@ -19,10 +64,11 @@ header{
     width: 150px;
     transition: transform 0.5s;
 }
-
+/* Al pasar el ratón el logo se agranda */
 .logo:hover{
     transform: scale(1.1);
 }
+
 /* Titulos del header con la tipografia especial */
 .tituloEspecial {
     margin-top: 0px;
@@ -31,16 +77,16 @@ header{
     text-align: center;
     font-size: 120px;
     font-family: 'MerryChristmas';
-    color:rgb(63, 37, 17);
+    color:rgb(63, 27, 17);
     text-shadow: 0 0 10px rgb(246, 170, 28);
     transition: text-shadow 0.5s ;
-    
 }
+
 /* hover del titulo que tiene un blur */
 .tituloEspecial:hover {
     text-shadow: 0 0 100px rgb(255, 217, 2);
 }
-/* Estilos de la parte del navegador que contiene los enlaces para moverse por las paginas */
+/* Menú de navegación colocado abajo a la derecha de la cabecera */
 .navegador{
     position:absolute;
     right: 30px;
@@ -49,9 +95,9 @@ header{
     padding-right: 20px;
     margin-top: 0;
 }
-
+/* Enlaces del menu para moverse por las diferentes páginas */
 .navegador a {
-    color: black;
+    color: rgb(63, 27, 17);
     text-decoration: none;
     font-size: 30px;
     margin-left: 50px;
@@ -67,26 +113,11 @@ header{
     text-shadow: 0 0 20px rgb(255, 217, 2);
 }
 
-/* Estilo del body que contiene la imagen de fondo */
-body{
-    margin:0;
-    margin-top: 0;
-    padding:0;
-    background-color: #f2f2f2;
-    min-height: 100vh;
-    min-width: 1050px;
-    background-image: url(../imagenes/fondoRestauranteChimea.png);
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: center;
-     /* el footer se colocará respecto al body */
-    position: relative;
-    /* hueco abajo para que el footer no tape el contenido  */
-    padding-bottom: 80px; 
-    /* el padding entra dentro de los 100vh */
-    box-sizing: border-box;
-}
-/* ---------------------MAIN-------------------------------- */
+
+/* ==========================================================
+   4. PÁGINA DE INICIO (index.html)
+   ========================================================== */
+
 /* Seccion de mensaje de bienvenida */
 .bienvenida{
     background-color: rgba(241, 170, 29, 0.8);
@@ -97,6 +128,7 @@ body{
     border-radius: 20px;
     padding: 10px;
     margin-bottom: 10px;
+    /* El padding entra dentro de los 900px */
     box-sizing: border-box;
 }
 
@@ -112,23 +144,21 @@ body{
     box-sizing: border-box;
 }
 
-/* cada tarjeta se coloca en línea, con un ancho en porcentaje */
+/* Cada tarjeta se coloca en línea, con un ancho en porcentaje */
 .imagenInstalacion {
     background-color: rgba(240, 248, 255, 0.789);
     display: inline-block;
     width: 30%;
     margin: 10px 10px ;
     border-radius: 20px;
-    /* alinea las tarjetas por arriba aunque el texto tenga distinta altura */
-    /* vertical-align: top;*/
     transition: transform 1s;
 }
-    
+/* Al pasar el ratón la tarjeta se agranda */    
 .imagenInstalacion:hover{
     transform: scale(1.1);
 }
 
-/* la imagen ocupa todo el ancho de su tarjeta */
+/* La imagen ocupa casi todo el ancho de su tarjeta y queda centrada */
 .imagenInstalacion img {
     display: block;
     width: 95%;
@@ -137,9 +167,10 @@ body{
 }
 
 
-/* La seccion con la informacion de horario */
+/* --- Bloque de horario y contacto --- */
 .informacion{
     margin: 30px auto;
+    /* Letra a 0 para que no haya hueco entre las dos cajas en línea */
     font-size: 0;
     width: 900px;
     border-radius: 20px;
@@ -150,43 +181,89 @@ body{
 .informacion h2 {
     text-align: center;
 }
+
+/* Cada caja (horario y contacto) ocupa casi la mitad del bloque */
 .seccionInf {
     background-color: rgba(241, 170, 29, 0.8);
     display: inline-block;
-    /* con border-box el padding entra dentro del 45% */
+    /* Con border-box el padding entra dentro del 48% */
     box-sizing: border-box;
     width: 48%;
+    /* Alto fijo igual para las dos cajas */
     height: 280px;
     padding: 10px 30px;
+    /* Vuelvo a poner el tamaño de letra que se puse a 0 en .informacion */
     font-size: 20px;
     /* alinea las dos secciones por arriba */
-    vertical-align: top;
-    /* altura según el contenido; con height: 200px el texto se sale */    
+    vertical-align: top;   
     text-align: left;
     border-radius: 20px;
 }
-
+/* La caja de la izquierda deja separación con la de la derecha */
 .izquierda {
     margin-right: 4%;
 }
 
 
-footer {
-    background-color: rgba(170, 132, 88, 0.8);
+/* ==========================================================
+   5. BOTONES
+   ========================================================== */
+
+/* Botones leear más y Reservar mesa de pagina inicio */
+.botonesBienvenida {
+    display: inline-block;
+    padding: 15px;
+    font-size: 15px;
+    font-weight: bold;
     color: black;
-    font-style: oblique;
+    text-decoration: none;
+    border: none;
+    background-color: rgb(248, 250, 243);
+    
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.5s;
+}
+/* Al pasar el ratón el botón se pone amarillo */
+.botonesBienvenida:hover {
+    background-color: rgb(255, 217, 2);
+}
+
+/* Contenedor de los botones del formulario */
+.contenedorBotones {
     text-align: center;
-    padding: 20px;
-    /* con absolute para que quede pegado al borde inferior del body */
-    position: absolute;
-    bottom: 0;
-    width: 100%;
+    margin-top: 10px;
+}
+/* Botones "Cancelar" y "Reservar" del formulario */
+.botones {
+    display: inline-block;
+    width: 49%;
+    text-align: center;
+    padding: 20px ;
+    margin: 0 ;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    /* borde redondeado */
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(244, 103, 37, 0.2) inset;
+    /* transición para el efecto de hover background del fondo progresivo */
+    transition: background-color 0.5s;
+}
+
+/* Al pasar el ratón el botón se pone amarillo */
+.botones:hover{
+    background-color: rgb(255, 217, 2);
+    color: black;
 }
 
 
+/* ==========================================================
+   6. PÁGINA DE LA CARTA (carta.html)
+   ========================================================== */
 
-
-/* Estilo de los div de la carta */
+/* Contenedor de todas las tarjetas y de la tabla */
 .contenedorCarta {
     background-color: rgba(241, 170, 29, 0.8);
     text-align: center;
@@ -196,10 +273,7 @@ footer {
     min-height: 50vh;
 }
 
-li{
-    margin-bottom: 10px;
-}
-
+/* Tarjeta de cada categoría (entrantes, principales, postres y bebidas) */
 .carta{
     background-color: rgb(248, 250, 243);
     text-align: left;
@@ -219,14 +293,13 @@ li{
     text-align: center;
 }
 
-/* Hover para ampliar la carta y añadir un blur al pasar el raton */
+/* Al pasar el ratón la tarjeta se amplía y brilla */
 .carta:hover{
     transform: scale(1.5);
     box-shadow: 0 0 50px rgb(209, 171, 47);
 }
 
-
-/* Tabla Maridaje------------------------------------------------- */
+/* --- Tabla de maridajes --- */
 #h2maridaje{
     color: white;
     font-size:40px;
@@ -238,25 +311,30 @@ li{
     font-size: 20px;
 }
 
+/* Línea inferior y espacio interior en las filas y celdas */
 .tablaMaridaje tr,th,td{
     border-bottom: 1px solid black;
     padding: 10px;
 }
-
+/* Al pasar el ratón la fila se subraya */
 .tablaMaridaje tr:hover{
     text-decoration: underline;
     text-shadow: 0 2px rgba(247, 238, 230, 0.815);
 }
 
-/* Formulario------------------------------------------------------- */
+/* ==========================================================
+   7. PÁGINA DE RESERVAS (reservas.html)
+   ========================================================== */
 
 .formulario {
     display: block;
     position: relative;
-    width: 700px;       /* o 45vw si quieres que escale con el ancho */
-    min-width: 560px;   /* evita que se aplaste y fuerza scroll si hace falta */
-    height: auto;       /* quita el tope fijo de 50vh para que no corte abajo */
-    font-size: 20px;    /* un tamaño más cómodo para textos largos del formulario */
+    width: 700px;       
+    /* Evita que se aplaste en pantallas estrechas */
+    min-width: 560px;
+    /* Altura según el contenido, para que no se corte abajo */  
+    height: auto;       
+    font-size: 20px;   
     margin: 20px auto;
     padding: 20px;
     background-color: rgba(241, 170, 29, 0.8);
@@ -264,12 +342,11 @@ li{
     box-sizing: border-box;
 }
 
-
-
 .formulario h2{
     text-align: center;
     font-size: 50px;
 }
+/* Etiquetas a la izquierda y campos a la derecha, en la misma línea */
 .formulario label {
     display: inline-block;
     width: 45%;
@@ -277,7 +354,7 @@ li{
     margin-bottom: 5px;
     vertical-align: middle;
 }
-
+/* Campos del formulario: solo una línea inferior, sin caja */
 .formulario input,
 .formulario select, 
 .formulario textarea {
@@ -290,12 +367,14 @@ li{
     vertical-align: middle;
     transition: background-color 1s;
 }
+/* Al hacer clic en un campo se pone amarillo */
 .formulario input:focus, textarea:focus, select:focus {
     outline: none;
     background-color: rgb(255, 217, 2);
 }
 
-/* Cuadro del mensaje para cuando se realiza la reserva */
+/* --- Mensaje de reserva realizada --- */
+/* Empieza invisible y centrado en la pantalla */
 #mensajeReserva {
     position: fixed;
     top: 0;
@@ -313,92 +392,59 @@ li{
     border-radius: 20px;
     opacity: 0;
     transition: opacity 9s ;
+    /* No bloquea los clics mientras está invisible */
     pointer-events: none;
 }
 
-/* cuando salga el mensaje/imagen de reserva realizada se ahora con un transition */
-#mensajeReserva.show {
+/* En el JavaScript se añade la clase mostrar y el mensaje aparece poco a poco */
+#mensajeReserva.mostrar {
     opacity: 1;
 }
+/* --- Papá Noel animado --- */
+/* Posición inicial: abajo a la derecha de la página */
+#noel{
+    position: absolute;
+    bottom: 40px;
+    right: 0;
+    width: 400px;
+    z-index: 2;
+}
+.moverNoel{
+    animation-name: myAnimationNoel;
+    animation-duration: 10s;
+}       
 
-
-/* ------------------Botones--------------------------------------- */
-
-
-/* Botones leear más y Reservar mesa de pagina inicio */
-.botonesBienvenida {
-    display: inline-block;
-    padding: 15px;
-    font-size: 15px;
-    font-weight: bold;
-    color: black;
-    text-decoration: none;
-    border: none;
-    background-color: rgb(248, 250, 243);
-    
-    border-radius: 10px;
-    cursor: pointer;
-    transition: background-color 0.5s;
+@keyframes myAnimationNoel {
+50%  { right:40%}
+100%  { right: 100%}
 }
 
-.botonesBienvenida:hover {
-    background-color: rgb(255, 217, 2);
-}
+/* ==========================================================
+   8. PÁGINA DE LA GALERÍA (galeria.html)
+   ========================================================== */
 
-
-
-/* Botones del formulario */
-.contenedorBotones {
-    text-align: center;
-    margin-top: 10px;
-}
-
-.botones {
-    display: inline-block;
-    width: 49%;
-    text-align: center;
-    padding: 20px ;
-    margin: 0 ;
-    font-size: 18px;
-    font-weight: bold;
-    cursor: pointer;
-    border: none;
-    /* borde redondeado */
-    border-radius: 5px;
-    box-shadow: 0 2px 4px rgba(244, 103, 37, 0.2) inset;
-    /* transición para el efecto de hover background del fondo progresivo */
-    transition: background-color 0.5s;
-}
-.botones:hover{
-    background-color: rgb(255, 217, 2);
-    color: black;
-}
-
-
-/* ------------------Galeria---------------------------------------- */
-
+/* Contenedor de las imágenes, centradas automáticamente */
 .galeria {
-    /* centrados automaticamente */
     margin: 0 auto;
     text-align: center;
 
 }
 
-/* Estilos para las imagenes de la galeria */
+/* Imágenes de la galería */
 .galeria img {
     width: 500px;
     height: 400px;
     margin: 30px;
-    /* borde transparente siempre presente para que el hover no cambie el tamaño */
+    /* Borde transparente siempre presente para que el hover no cambie el tamaño */
     border: 1px solid transparent;
     border-radius: 20px;
-    /* el borde se incluye dentro del tamaño */
+    /* El borde se incluye dentro del tamaño */
     box-sizing: border-box;
-    /* transición para el efecto de hover para la escala,borde y sombra */
+    /* Transición para el efecto de hover para la escala,borde y sombra */
     transition: transform 0.5s, border 0.5s, box-shadow 0.5s;
 }
 
-/* Estilos para cuando se pasa el ratón por encima de las imágenes, cambia escala, añade borde y sombra */
+/* Al pasar el ratón la imagen se agranda, aparece un borde amarillo y brilla */
 .galeria img:hover {
     transform: scale(1.1);
     border: 1px solid rgb(255, 217, 2);
@@ -407,19 +453,3 @@ li{
 
 
 
-#noel{
-    position: absolute;
-    bottom: 40px;
-    right: 0;
-    width: 400px;
-}
-.moverNoel{
-    animation-name: myAnimationNoel;
-    animation-duration: 10s;
-    z-index: 2;
-}       
-
-@keyframes myAnimationNoel {
-50%  { right:40%}
-100%  { right: 100%}
-}
